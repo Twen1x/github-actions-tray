@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- Preserve HTTPS CA certificates outside the one-file executable temporary directory.
+- Restore the certificate file from memory if removed during runtime; keep TLS verification enabled.
+- Handle filesystem errors per workflow and show request errors even with previously cached data.
+
 ## 1.0.3
 
 - Deliver polling completion to a QObject slot on the GUI thread.

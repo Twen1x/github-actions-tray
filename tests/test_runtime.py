@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from PySide6.QtCore import QObject, QThread
+from PySide6.QtCore import QObject
 from PySide6.QtWidgets import QApplication
 from main import PollWorker, TrayApplication, _default_config, _build_states
 from app.poller import Poller
@@ -30,7 +30,8 @@ class RuntimeTests(unittest.TestCase):
         cfg = _default_config()
         states = _build_states(cfg) + _build_states(cfg)
         poller = Poller(cfg, states)
-        with patch('app.poller.requests.get') as get:
+        with patch('app.poller.verification_bundle', return_value='test.pem'), \
+                patch('app.poller.requests.get') as get:
             get.return_value.status_code = 200
             get.return_value.json.return_value = []
             poller.poll_once()

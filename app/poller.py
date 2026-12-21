@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 
 import requests
 
+from app.ca_bundle import verification_bundle
 from app.action_state import ActionState
 from app.config import AppConfig
 
@@ -68,6 +69,7 @@ class Poller:
                 headers=self._api_headers(),
                 params=params,
                 timeout=REQUEST_TIMEOUT,
+                verify=verification_bundle(),
             )
             if resp.status_code == 401:
                 st.error = "401 (токен/сбой API)"
@@ -116,7 +118,7 @@ class Poller:
             st.has_data = True
             st.fail_streak = 0
             self._logged_errors.pop(st.label, None)
-        except (requests.RequestException, ValueError, TypeError, AttributeError, IndexError) as exc:
+        except (OSError, ValueError, TypeError, AttributeError, IndexError) as exc:
             st.error = str(exc)[:40]
             st.fail_streak += 1
             self._log_api_error(st, getattr(exc, "response", None))

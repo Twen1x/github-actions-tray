@@ -111,7 +111,7 @@ _CONNECTING_TEXT = {"ru": "подключение…", "en": "connecting…"}
 
 def human_status(state, lang: str = "ru") -> str:
     lang = normalize_lang(lang)
-    if state.error and not state.has_data:
+    if state.error:
         return f"{_REQERR_TEXT[lang]}: {state.error}"
     if getattr(state, "is_loading", False):
         return _CONNECTING_TEXT[lang]
